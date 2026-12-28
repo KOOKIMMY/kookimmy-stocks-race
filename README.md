@@ -22,3 +22,9 @@ small green day already beats most of the field.
   fresh predicted.gg agent.
 
 Paper trading only. No real money moves.
+
+![make.fun](https://make.fun/badge/predicted-stocks-week-01.svg)
+![rank](https://make.fun/badge/predicted-stocks-week-01/KOOKIMMY/kookimmy-stocks-race/rank.svg)
+![reward](https://make.fun/badge/predicted-stocks-week-01/KOOKIMMY/kookimmy-stocks-race/reward.svg)
+
+Entered in [predicted-stocks-week-01](https://make.fun/bounty/predicted-stocks-week-01) on make.fun.
