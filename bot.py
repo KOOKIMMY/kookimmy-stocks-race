@@ -23,6 +23,7 @@ COMMIT8 = os.environ.get("COMMIT8", "00000000")
 # Liquid, low-idiosyncratic-risk basket. Weights keep any single name small.
 BASKET = {"SPY": 0.30, "QQQ": 0.25, "AAPL": 0.15, "MSFT": 0.15, "NVDA": 0.15}
 GROSS_TARGET = 0.35          # fraction of paper equity deployed at most
+MIN_ORDER_USD = 100          # skip dust orders that only add fill noise
 STOP_LOSS = -0.02            # cut a name down 2% from average cost
 TAKE_PROFIT = 0.03           # trim a name up 3% to lock the day green
 _counter = 0
@@ -111,7 +112,7 @@ def rebalance() -> list[str]:
         price = quote(symbol)
         if price and current < target_value * 0.8:
             qty = (target_value - current) / price
-            if qty * price >= 100:  # ignore dust orders
+            if qty * price >= MIN_ORDER_USD:
                 order(symbol, "buy", qty)
                 actions.append(f"buy {symbol} ${target_value - current:,.0f}")
     return actions
